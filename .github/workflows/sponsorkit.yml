@@ -1,0 +1,44 @@
+# Copy to:  kornia/.github  →  .github/workflows/sponsorkit.yml
+# Regenerates the sponsor wall daily (and on demand) and commits the updated SVG.
+
+name: sponsorkit
+
+on:
+  schedule:
+    - cron: '0 6 * * *'      # daily 06:00 UTC
+  workflow_dispatch: {}       # manual "Run workflow" button
+  push:
+    branches: [main]
+    paths: ['sponsorkit.config.ts']
+
+permissions:
+  contents: write             # needed to commit the regenerated SVG
+
+concurrency:
+  group: sponsorkit
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate sponsors
+        env:
+          # PAT of a kornia org owner, scopes: read:org, read:user. Store as a repo/org secret.
+          SPONSORKIT_GITHUB_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+          SPONSORKIT_GITHUB_LOGIN: kornia
+        run: npx sponsorkit@latest
+
+      - name: Commit updated wall
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/sponsors.svg profile/sponsors.png profile/sponsors.tiers.svg 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "chore: update sponsor wall"
+          git push
