@@ -59,9 +59,14 @@ If your company ships on Kornia, sponsoring keeps your foundation maintained. It
 | Tier | / month | What you get |
 |------|---------|--------------|
 | Backer | $10–$100 | Your name in `BACKERS.md` |
-| ⭐ Supporter | $500 | Logo on the org README, repo READMEs, and the docs site |
+| ⭐ Supporter | $500 | Logo on the org README, repo READMEs, the docs site, and PyPI |
 | ⚔️ Partner | $1,000 | Logo plus docs banner, priority issues, a quarterly roadmap call |
-| 🏆 Infra Partner | $5,000+ | All of the above, plus roadmap input, a support SLA, and invoicing |
+| 🏆 Infra Partner | $5,000 | All of the above, plus roadmap input, a support SLA, and invoicing |
+| 💫 Founding Infra Partner | $10,000 | Exclusive, one company. Top placement, launch shoutout, direct roadmap line |
+
+Sponsoring at Supporter and above? Email **contact@kornia.org** first so we can coordinate your logo.
+
+**Need an SLA, a contract, or a PO?** We offer annual support & partnership retainers for companies with Kornia in production — priority support, roadmap access, and advisory. Email **contact@kornia.org**.
 
 <p align="center">
   <a href="https://github.com/sponsors/kornia"><img src="https://img.shields.io/badge/Become%20a%20sponsor-❤-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
