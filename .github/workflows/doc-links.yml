@@ -1,0 +1,40 @@
+name: Doc links
+
+# These files are the org-wide defaults: every repo without its own
+# CODE_OF_CONDUCT, SECURITY or CONTRIBUTING inherits them. A dead link
+# here is a dead link everywhere, which is how a Code of Conduct ended up
+# routing reports to a company that no longer exists.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 6 * * 1'  # Mondays, 06:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check documentation links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # On pull requests, run offline: relative links and the email
+      # inventory only. Deterministic, so a third-party outage cannot
+      # block a contributor.
+      - name: Check links (offline)
+        if: github.event_name == 'pull_request'
+        run: python3 .github/scripts/check_doc_links.py --offline
+
+      # On the schedule and on main, also probe external URLs. A failure
+      # here is a red cron job, not a blocked pull request.
+      - name: Check links (including external)
+        if: github.event_name != 'pull_request'
+        run: python3 .github/scripts/check_doc_links.py
