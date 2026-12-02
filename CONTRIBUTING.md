@@ -26,7 +26,12 @@ Expect review comments. `CHANGES_REQUESTED` is a normal part of the process and 
 
 ## AI-assisted contributions
 
-Several Kornia projects have an explicit policy on AI-generated code — see [`AI_POLICY.md`](https://github.com/kornia/kornia/blob/main/AI_POLICY.md) in `kornia/kornia`. Read it before submitting AI-assisted work. In short: you are the author, you are responsible for understanding every line you submit, and we ask for evidence that it actually runs.
+AI tools are welcome. The org-wide rules are in [`AI_POLICY.md`](AI_POLICY.md); kornia-rs and kornia-slam carry an identical copy, and kornia/kornia keeps its own shorter [`AI_POLICY.md`](https://github.com/kornia/kornia/blob/main/AI_POLICY.md) with the same hard rules. Read it before submitting AI-assisted work. The hard rules:
+
+- **A human answers for every contribution.** You read every changed line and can explain it without a tool. Agents act only for a named human submitter.
+- **Disclose how AI helped** in the pull request template, and mark commits with `Assisted-by: <agent>:<model>` (a tool-added `Co-Authored-By:` trailer is also accepted).
+- **No AI on `good first issue`.** Those issues are for people learning the codebase.
+- **Bug reports need a human-reproduced minimal reproducer** that runs on current `main`.
 
 ## Reporting bugs
 
