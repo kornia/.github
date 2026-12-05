@@ -10,7 +10,7 @@ Kornia builds geometric computer vision in the open: a differentiable PyTorch li
 
 Good places to start:
 
-- Issues labelled **`help wanted`** — the live queue, and the best first stop.
+- Issues labelled **`help wanted`** — the live queue, and the best first stop; ask to be assigned before you start.
 - [Discussions](https://github.com/kornia/kornia/discussions) for design proposals and research ideas.
 - [Discord](https://discord.gg/HfnywwpBnD) to ask before you invest time.
 
@@ -32,6 +32,7 @@ AI tools are welcome. The org-wide rules are in [`AI_POLICY.md`](AI_POLICY.md); 
 - **Disclose how AI helped** in the pull request template, and mark commits with `Assisted-by: <agent>:<model>` (a tool-added `Co-Authored-By:` trailer is also accepted).
 - **No AI on `good first issue`.** Those issues are for people learning the codebase.
 - **Bug reports need a human-reproduced minimal reproducer** that runs on current `main`.
+- **Ask to be assigned before you work.** Ask on the issue; a core maintainer assigns it. In kornia-rs and kornia-slam a pull request that links no issue, or an issue that a core maintainer did not assign to its author, is closed automatically.
 
 ## Reporting bugs
 
