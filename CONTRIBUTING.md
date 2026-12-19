@@ -32,14 +32,14 @@ AI tools are welcome. The org-wide rules are in [`AI_POLICY.md`](AI_POLICY.md); 
 - **Disclose how AI helped** in the pull request template, and mark commits with `Assisted-by: <agent>:<model>` (a tool-added `Co-Authored-By:` trailer is also accepted).
 - **No AI on `good first issue`.** Those issues are for people learning the codebase.
 - **Bug reports need a human-reproduced minimal reproducer** that runs on current `main`.
-- **Ask to be assigned before you work.** Ask on the issue; a core maintainer assigns it. In kornia-rs and kornia-slam a pull request that links no issue, or an issue that a core maintainer did not assign to its author, is closed automatically.
+- **Ask to be assigned before you work.** Ask on the issue with a short plan ([rubric below](#ask-to-be-assigned)); a core maintainer or their agent assigns it. In kornia-rs and kornia-slam a pull request that links no issue, or an issue that a core maintainer did not assign to its author, is closed automatically.
 
 ### Ask to be assigned
 
 A request is assigned when it meets every eligibility rule and the plan rubric ([AI_POLICY.md](AI_POLICY.md) section 6). A core maintainer's agent checks both and assigns, or replies with one line naming what is missing; ask again with a better plan. `risk:high` issues are assigned in person.
 
 Eligibility:
-- The issue is `help wanted` or `good first issue`, has no assignee and is not reserved for a maintainer.
+- The issue is `help wanted` or `good first issue`, has no assignee and is not reserved for a maintainer. An issue whose assignee lapsed is freed by a maintainer first.
 - You hold fewer than 2 open assignments and fewer than 3 open pull requests in the repository. A `good first issue` is for someone with no merged pull request there yet.
 - The first request that passes wins. A request with no answer after 14 days has lapsed.
 
@@ -47,7 +47,7 @@ Plan rubric (a short plan in the request, a few sentences):
 1. **What changes:** the files or functions you will touch, and the existing helpers you will reuse instead of writing new ones.
 2. **How it is proven:** the test you will add, and for a speed claim the benchmark and the machine you will run it on.
 3. **Scope:** it fits the issue; if you take part of it, name the part.
-4. **Requirements the issue states** (for example ARM or GPU hardware for a kernel): say that you have them.
+4. **Hardware:** any hardware the issue or a maintainer on it requires (for example ARM or a GPU for a kernel), and that you have it.
 
 Open a draft pull request within 7 days of the assignment, or it lapses.
 
